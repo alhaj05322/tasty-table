@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Home</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <header class="site-header">
+      <nav aria-label="Primary Navigation">
+        <a href="/">Home</a>
+        <a href="/recipes">Recipes</a>
+        <a href="/my-meals">My Meals</a>
+      </nav>
+
+      <div class="logo-searchbar">
+        <a href="/" class="logo-link">
+          <img src="/images/logo.jpg" alt="Tasty Table Home" class="logo-img" />
+        </a>
+
+        <form class="input-container" role="search">
+          <div class="search-bar">
+            <i class="fa fa-search icon" aria-hidden="true"></i>
+            <input
+              type="text"
+              class="input"
+              id="search-input"
+              placeholder="What do you like to eat?"
+              aria-label="Search recipes and meals"
+            />
+          </div>
+          <button type="submit" class="btn" id="search-btn">Search</button>
+        </form>
+      </div>
+    </header>
+  </body>
+</html>
