@@ -217,6 +217,60 @@ main {
       }
     }
   }
+
+  .category-sections {
+    margin-top: 5rem;
+  }
+
+  .categories-container {
+    display: flex;
+    flex-direction: column;
+    gap: 5rem;
+  }
+
+  .category-group {
+    display: flex;
+    flex-direction: column;
+    margin-top: 3rem;
+    border-top: 2px solid var(--color-muted);
+    padding: 2rem;
+  }
+  /* Carousel */
+
+  .meal-grid {
+    margin: 2rem auto;
+    display: flex;
+    gap: 2rem;
+    /* 1. Enables horizontal scrolling inside the container */
+    overflow-x: auto;
+    scroll-behavior: smooth;
+
+    /* Style each meal card */
+    & .meal-card {
+      flex: 0 0 37rem;
+      padding: 1rem;
+      overflow: hidden;
+      background-color: #ffffff;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      border-radius: 12px;
+      transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+      &:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.14);
+      }
+
+      /* Style image within meal card */
+      & img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+      }
+    }
+  }
 }
 
 /* =========================================
