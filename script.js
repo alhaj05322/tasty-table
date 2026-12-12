@@ -1,8 +1,10 @@
 // Get form elements by ID
 const searchInput = document.getElementById("search-input");
 const searchBtn = document.getElementById("search-btn");
+const mealView = document.querySelector("#meal-view");
 
 // Get hero-meal section element's by ID
+const heroMealCard = document.querySelector(".meal-card");
 const dailyMealImage = document.getElementById("daily-meal-img");
 const dailyMealTitle = document.getElementById("daily-meal-title");
 const dailyMealArea = document.getElementById("daily-meal-area");
@@ -13,8 +15,13 @@ const categoriesContainer = document.getElementById("categories-container");
 const categories = ["Seafood", "Beef", "Chicken"];
 const mealsPerCategory = 10;
 
-// Fetch Today's meal from TheMealDB API
-async function getTodayMeal(event) {
+// Get recipe details section elements by ID
+const detailsSection = document.querySelector("#recipe-details-section");
+const detailsContent = document.querySelector(".meal-details-content");
+const backBtn = document.querySelector("#back-btn");
+
+// Fetch Today's meal (hero meal) from TheMealDB API
+async function getHeroMeal() {
   try {
     const response = await fetch(
       "https://www.themealdb.com/api/json/v1/1/random.php",
@@ -23,7 +30,7 @@ async function getTodayMeal(event) {
       throw new Error(`HTTP error status: ${response.status}`);
     }
     const meal = await response.json();
-    displayTodayMeal(meal);
+    displayHeroMeal(meal);
   } catch (error) {
     console.error(`Failed to fetch meal: ${error}`);
     // Show error message to user
@@ -34,33 +41,12 @@ async function getTodayMeal(event) {
   }
 }
 
-// Fetch popular meals section from TheMealDB API
-async function loadCategorySections() {
-  try {
-    for (const category of categories) {
-      //Fetch meals for current category
-      const response = await fetch(
-        `https://www.themealdb.com/api/json/v1/1/filter.php?c=${category}`,
-      );
-      if (!response) {
-        throw new Error(`HTTP error status: ${response.status}`);
-      }
-      const data = await response.json();
-      //Take the first few meals
-      const meals = data.meals.slice(0, mealsPerCategory);
-      displayCategoriesSection(meals, category);
-    }
-  } catch (error) {
-    console.error("Failed to load category meals:", error);
-    categoriesContainer.innerHTML = "<p>Unable to load meals right now.</p>";
-  }
-}
-
 // Update the DOM with the fetched today's meal data
-function displayTodayMeal(meal) {
+function displayHeroMeal(meal) {
   const {
     meals: [
       {
+        idMeal: mealId,
         strMeal: mealName,
         strCategory: mealCategory,
         strCountry: mealCountry,
@@ -73,12 +59,35 @@ function displayTodayMeal(meal) {
   dailyMealImage.src = mealImage;
   dailyMealImage.alt = mealName;
   dailyMealTitle.textContent = mealName;
-  dailyMealArea.textContent = `Oregon: ${mealCountry}`;
-  dailyMealCategory.textContent = `Category: ${mealCategory}`;
+  heroMealCard.dataset.mealId = `${mealId}`;
+  dailyMealArea.innerHTML = `<strong>Oregon:</strong> ${mealCountry}`;
+  dailyMealCategory.innerHTML = `<strong>Category:</strong> ${mealCategory}`;
 }
 
-// Update the DOM with the fetched seafood meals data
-function displayCategoriesSection(meals, category) {
+// Fetch popular meals section from TheMealDB API
+async function loadCategoryCards() {
+  try {
+    for (const category of categories) {
+      //Fetch meals for current category
+      const response = await fetch(
+        `https://www.themealdb.com/api/json/v1/1/filter.php?c=${category}`,
+      );
+      if (!response) {
+        throw new Error(`HTTP error status: ${response.status}`);
+      }
+      const data = await response.json();
+      //Take the first few meals
+      const meals = data.meals.slice(0, mealsPerCategory);
+      displayCategoryCards(meals, category);
+    }
+  } catch (error) {
+    console.error("Failed to load category meals:", error);
+    categoriesContainer.innerHTML = "<p>Unable to load meals right now.</p>";
+  }
+}
+
+// Update the DOM with the fetched  meals data
+function displayCategoryCards(meals, category) {
   const mealCardHTML = meals
     .map(
       (meal) => `
@@ -113,5 +122,75 @@ function displayCategoriesSection(meals, category) {
   categoriesContainer.insertAdjacentHTML("beforeend", categorySectionHTML);
 }
 
-getTodayMeal();
-loadCategorySections();
+mealView.addEventListener("click", (event) => {
+  const card = event.target.closest(".meal-card");
+  if (!card) return;
+  const mealId = card.dataset.mealId;
+  fetchRecipeDetails(mealId);
+});
+
+async function fetchRecipeDetails(mealId) {
+  try {
+    const response = await fetch(
+      `https://www.themealdb.com/api/json/v1/1/lookup.php?i=${mealId}`,
+    );
+    if (!response.ok) {
+      throw new Error(`HTTP error status: ${response.status}`);
+    }
+    const data = await response.json();
+    const meal = data.meals[0];
+    renderRecipeDetails(meal);
+    // Swap view and scroll to top
+    mealView.hidden = true;
+    detailsSection.hidden = false;
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } catch (error) {
+    console.log("Error loading meal details: ", error);
+  }
+}
+
+// Render recipe details
+function renderRecipeDetails(meal) {
+  const ingredients = [];
+  for (let i = 1; i <= 20; i++) {
+    const ingredient = meal[`strIngredient${i}`];
+    const measure = meal[`strMeasure${i}`];
+    if (ingredient && ingredient.trim() !== "") {
+      ingredients.push(`${measure} ${ingredient}`.trim());
+    }
+  }
+  detailsContent.innerHTML = `
+  <div class="details-card-part1">
+   <img src="${meal.strMealThumb}" alt="${meal.strMeal}" />
+    <div>
+      <h2>${meal.strMeal}</h2>
+      <p><strong>Category:</strong> ${meal.strCategory} | <strong>Cuisine:</strong> ${meal.strArea}</p>
+    </div>
+    
+  </div>
+
+  <div class="details-card-part2">
+    
+    <div class="instructions">
+      <h3>Instructions</h3>
+      <p>${meal.strInstructions}</p>
+    </div>
+    <div class="ingredients">
+      <h3>Ingredients</h3>
+      <ul>
+        ${ingredients.map((item) => `<li>${item}</li>`).join("")}
+      </ul>
+    </div>
+  </div>  
+    
+  `;
+}
+
+// Return to the main meals grid
+backBtn.addEventListener("click", () => {
+  detailsSection.hidden = true;
+  mealView.hidden = false;
+});
+
+getHeroMeal();
+loadCategoryCards();
