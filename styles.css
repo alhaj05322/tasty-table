@@ -42,6 +42,28 @@ body {
   font-size: var(--text-md);
   color: var(--color-dark);
   background-color: var(--color-white);
+  & .btn {
+    padding: 1.1rem 3.2rem;
+    border: none;
+    border-radius: 2.5rem;
+    background-color: var(--primary);
+    color: var(--color-dark);
+    font-size: var(--text-md);
+    font-weight: var(--font-bold);
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      background-color 0.2s ease,
+      transform 0.1s ease;
+
+    &:hover {
+      background-color: var(--primary-hover);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
 }
 
 /* =========================================
@@ -137,37 +159,13 @@ body {
         }
       }
     }
-
-    & button {
-      padding: 1.1rem 3.2rem;
-      border: none;
-      border-radius: 2.5rem;
-      background-color: var(--primary);
-      color: var(--color-dark);
-      font-size: var(--text-md);
-      font-weight: var(--font-bold);
-      cursor: pointer;
-      flex-shrink: 0;
-      transition:
-        background-color 0.2s ease,
-        transform 0.1s ease;
-
-      &:hover {
-        background-color: var(--primary-hover);
-      }
-
-      &:active {
-        transform: scale(0.98);
-      }
-    }
   }
 }
+
 /* =========================================
    4. Main Page
    ========================================= */
 main {
-  display: flex;
-  flex-direction: column;
   margin: 0 auto;
   width: 100%;
   max-width: 1200px;
@@ -189,6 +187,18 @@ main {
       box-shadow: 0 0.2rem 1rem rgba(0, 0, 0, 0.08);
     }
 
+    & .hero-meal-tag {
+      color: var(--color-blue);
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: var(--text-md);
+      letter-spacing: 0.05em;
+      margin-bottom: 1rem;
+    }
+    & a {
+      text-decoration: none;
+    }
+
     & .hero-meal-info {
       display: flex;
       flex-direction: column;
@@ -196,14 +206,6 @@ main {
       text-align: left;
       gap: 0.75rem;
       padding: 1.5rem 2rem;
-
-      & .hero-meal-tag {
-        color: var(--color-pink);
-        font-weight: 600;
-        text-transform: uppercase;
-        font-size: 1.5rem;
-        letter-spacing: 0.05em;
-      }
 
       & .hero-meal-title {
         font-size: var(--text-lg);
@@ -217,6 +219,10 @@ main {
       }
     }
   }
+
+  /* =========================================
+   5. Category Section
+   ========================================= */
 
   .category-sections {
     margin-top: 5rem;
@@ -232,7 +238,7 @@ main {
     display: flex;
     flex-direction: column;
     margin-top: 3rem;
-    border-top: 2px solid var(--color-muted);
+    border-top: 2px solid #ccc;
     padding: 2rem;
   }
   /* Carousel */
@@ -274,7 +280,56 @@ main {
 }
 
 /* =========================================
-   5. Responsive Adjustments
+   6. Recipe Details Section
+   ========================================= */
+.recipe-details-section {
+  max-width: 1200px;
+  width: 100%;
+  margin: 3rem auto 0;
+
+  & .meal-details-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    margin-top: 2rem;
+  }
+  & .details-card-part1 {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    align-items: center;
+    overflow: hidden;
+    gap: 2rem;
+  }
+
+  & .details-card-part2 {
+    display: grid;
+    grid-template-columns: 3fr 1fr;
+    align-items: start;
+    gap: 3rem;
+    padding-top: 3rem;
+    border-top: 2px solid #ccc;
+  }
+
+  & :is(.instructions, .ingredients, ul) {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  & .ingredients {
+    border-left: 1px solid #ccc; /* Draws the horizontal line */
+    padding-left: 2rem; /* Adds space above the line */
+  }
+  & .instructions p {
+    line-height: 2;
+  }
+
+  & ul li {
+    list-style: none;
+  }
+}
+
+/* =========================================
+   7. Responsive Adjustments
    ========================================= */
 @media (max-width: 600px) {
   .site-header {
