@@ -39,20 +39,24 @@
         </form>
       </div>
     </header>
-    <main>
-      <section class="hero-meal">
-        <img
-          id="daily-meal-img"
-          src=""
-          alt="Today's Meal"
-          class="hero-meal-img"
-        />
-        <div class="hero-meal-info">
+    <main id="meal-view">
+      <section class="hero-meal" id="hero-meal">
+        <article class="meal-card" data-meal-id="12345">
           <h3 class="hero-meal-tag">RECIPE OF THE DAY</h3>
-          <p id="daily-meal-title" class="hero-meal-title"></p>
-          <p id="daily-meal-area" class="hero-meal-meta"></p>
-          <p id="daily-meal-category" class="hero-meal-meta"></p>
-        </div>
+          <a href="#meal-details">
+            <img
+              id="daily-meal-img"
+              src=""
+              alt="Today's Meal"
+              class="hero-meal-img"
+            />
+            <div class="hero-meal-info">
+              <p id="daily-meal-title" class="hero-meal-title"></p>
+              <p id="daily-meal-area" class="hero-meal-meta"></p>
+              <p id="daily-meal-category" class="hero-meal-meta"></p>
+            </div>
+          </a>
+        </article>
       </section>
       <section
         class="category-sections"
@@ -64,6 +68,10 @@
         <div id="categories-container"></div>
       </section>
     </main>
+    <section class="recipe-details-section" id="recipe-details-section" hidden>
+      <button id="back-btn" class="btn back-btn">← Back to Meals</button>
+      <div class="meal-details-content"></div>
+    </section>
     <script src="script.js"></script>
   </body>
 </html>
