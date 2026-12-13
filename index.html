@@ -39,6 +39,9 @@
         </form>
       </div>
     </header>
+    <div class="error-banner" id="error-banner" hidden>
+      <p class="error-message"></p>
+    </div>
     <main id="meal-view">
       <section class="hero-meal" id="hero-meal">
         <article class="meal-card" data-meal-id="12345">
@@ -71,6 +74,15 @@
     <section class="recipe-details-section" id="recipe-details-section" hidden>
       <button id="back-btn" class="btn back-btn">← Back to Meals</button>
       <div class="meal-details-content"></div>
+    </section>
+
+    <section
+      class="search-result-sections"
+      aria-labelledby="categories-main-heading"
+      hidden
+    >
+      <h3 id="search-result-tag"></h3>
+      <div id="search-result-container"></div>
     </section>
     <script src="script.js"></script>
   </body>
