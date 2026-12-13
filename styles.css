@@ -339,7 +339,9 @@ main {
     list-style: none;
   }
 }
-
+/* =========================================
+   7. Search result section
+   ========================================= */
 .search-result-sections {
   width: 100%;
   max-width: 1200px;
@@ -350,6 +352,13 @@ main {
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 2rem;
   }
+  & .search-result-tag {
+    color: var(--color-muted);
+    margin-bottom: 2rem;
+    strong {
+      color: var(--color-dark);
+    }
+  }
   img {
     display: block; /* Removes tiny whitespace gap underneath images */
     width: 100%;
@@ -359,7 +368,7 @@ main {
 }
 
 /* =========================================
-   7. Responsive Adjustments
+   8. Responsive Adjustments
    ========================================= */
 @media (max-width: 600px) {
   .site-header {

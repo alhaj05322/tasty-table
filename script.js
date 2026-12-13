@@ -167,6 +167,8 @@ async function fetchRecipeDetails(mealId) {
 
 // Render recipe details
 function renderRecipeDetails(meal) {
+  //Hide error banner
+  errorBanner.hidden = true;
   const ingredients = [];
   for (let i = 1; i <= 20; i++) {
     const ingredient = meal[`strIngredient${i}`];
@@ -229,6 +231,7 @@ async function getMealByName(event) {
     searchResultTag.innerHTML = `Search Result For: <strong>${meal}</strong>`;
     displaySearchCards(meals);
     searchInput.value = "";
+    errorBanner.hidden = true;
     // Show search-result section & hide other sections
     searchResultSection.hidden = false;
     mealView.hidden = true;
@@ -253,6 +256,8 @@ backBtn.addEventListener("click", () => {
   detailsSection.hidden = true;
   mealView.hidden = false;
   searchResultSection.hidden = true;
+  //Hide error banner
+  errorBanner.hidden = true;
 });
 
 //Add event-listener to search button
