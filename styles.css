@@ -162,6 +162,18 @@ body {
   }
 }
 
+.error-banner {
+  width: 100%;
+  overflow: hidden; /* Prevents horizontal scrollbar */
+  background-color: #ffe6e6;
+  color: #cc0000;
+  padding: 10px 0;
+  font-weight: bold;
+  & .error-message {
+    text-align: center;
+  }
+}
+
 /* =========================================
    4. Main Page
    ========================================= */
@@ -325,6 +337,24 @@ main {
 
   & ul li {
     list-style: none;
+  }
+}
+
+.search-result-sections {
+  width: 100%;
+  max-width: 1200px;
+  margin: 3rem auto 0;
+  & #search-result-container {
+    display: grid;
+    /* Automatically adjusts columns from 1 to 4 based on screen width */
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+  img {
+    display: block; /* Removes tiny whitespace gap underneath images */
+    width: 100%;
+    aspect-ratio: 4 / 3; /* Keeps all meal/result thumbnails uniform */
+    object-fit: cover;
   }
 }
 
