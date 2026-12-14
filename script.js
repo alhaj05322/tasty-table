@@ -157,8 +157,7 @@ async function fetchRecipeDetails(mealId) {
     const meal = data.meals[0];
     renderRecipeDetails(meal);
     // Swap view and scroll to top
-    mealView.hidden = true;
-    detailsSection.hidden = false;
+    swapView("detail");
     window.scrollTo({ top: 0, behavior: "smooth" });
   } catch (error) {
     console.log("Error loading meal details: ", error);
@@ -233,9 +232,7 @@ async function getMealByName(event) {
     searchInput.value = "";
     errorBanner.hidden = true;
     // Show search-result section & hide other sections
-    searchResultSection.hidden = false;
-    mealView.hidden = true;
-    detailsSection.hidden = true;
+    swapView("search");
   } catch (error) {
     displayErrorMessage(
       "Oops! No recipes matched your search. Try something else!",
@@ -251,13 +248,51 @@ function displaySearchCards(meals) {
   errorBanner.hidden = true;
 }
 
+// Helper function to hide all sections before showing the selected one
+function hideAllSections() {
+  mealView.hidden = true;
+  detailsSection.hidden = true;
+  aboutSection.hidden = true;
+  searchResultSection.hidden = true;
+}
+
+function swapView(viewName) {
+  switch (viewName) {
+    case "home":
+      hideAllSections();
+      mealView.hidden = false;
+      break;
+    case "detail":
+      hideAllSections();
+      detailsSection.hidden = false;
+      break;
+    case "about":
+      hideAllSections();
+      aboutSection.hidden = false;
+      break;
+    case "search":
+      hideAllSections();
+      searchResultSection.hidden = false;
+      detailsSection.hidden = false;
+      break;
+    default:
+      break;
+  }
+}
+
 // Return to the main meals grid
 backBtn.addEventListener("click", () => {
-  detailsSection.hidden = true;
-  mealView.hidden = false;
-  searchResultSection.hidden = true;
+  swapView("home");
   //Hide error banner
   errorBanner.hidden = true;
+});
+
+const aboutLink = document.querySelector('.site-nav a[href="#about"]');
+const aboutSection = document.querySelector(".about-section");
+//Add event-listener to -about- section
+aboutLink.addEventListener("click", () => {
+  swapView("about");
+  window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
 //Add event-listener to search button
