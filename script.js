@@ -254,6 +254,7 @@ function hideAllSections() {
   detailsSection.hidden = true;
   aboutSection.hidden = true;
   searchResultSection.hidden = true;
+  contactSection.hidden = true;
 }
 
 function swapView(viewName) {
@@ -261,19 +262,29 @@ function swapView(viewName) {
     case "home":
       hideAllSections();
       mealView.hidden = false;
+      document.title = "Tasty Table";
       break;
     case "detail":
       hideAllSections();
       detailsSection.hidden = false;
+      //keep search result window open when showing meal-details
+      searchResultSection.hidden = false;
+      document.title = "Meal Details";
+      break;
+    case "contact":
+      hideAllSections();
+      contactSection.hidden = false;
+      document.title = "Contact Us";
       break;
     case "about":
       hideAllSections();
       aboutSection.hidden = false;
+      document.title = "About Tasty Table";
       break;
     case "search":
       hideAllSections();
       searchResultSection.hidden = false;
-      detailsSection.hidden = false;
+      document.title = "Search Recipes";
       break;
     default:
       break;
@@ -294,6 +305,75 @@ aboutLink.addEventListener("click", () => {
   swapView("about");
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
+
+/**
+ * Contact section code (contact us)
+ */
+
+//Add event-listener to -contact- section
+const contactSection = document.querySelector(".contact-section");
+const contactForm = document.querySelector(".contact-form");
+const contactLink = document.querySelector('.site-nav a[href="#contact"]');
+contactLink.addEventListener("click", (event) => {
+  event.preventDefault();
+  swapView("contact");
+  contactSection.scrollIntoView({ behavior: "smooth" });
+});
+
+//Function to send emails
+async function sendEmail(event) {
+  event.preventDefault();
+  const name = document.querySelector("#name").value.trim();
+  const email = document.querySelector("#email").value.trim();
+  const message = document.querySelector("#message").value.trim();
+  const sendBtn = document.querySelector("#send-btn");
+
+  if (!name || !email || !message) {
+    showStatus("Please fill out all fields.", "error");
+    return;
+  }
+  sendBtn.disable = true;
+  searchBtn.textContent = "Sending...";
+
+  //Prepare data to be sent
+  const formData = {
+    name: name,
+    email: email,
+    message: message,
+    subject: `New Contact Message from ${name}`,
+  };
+
+  try {
+    const response = await fetch("https://formspree.io/f/xyejjjrj", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify(formData),
+    });
+    const result = await response.json();
+    if (result.ok) {
+      showStatus(`Thanks, ${name}! Your message has been sent.`, "success");
+      contactForm.reset();
+    } else {
+      showStatus("Something went wrong. Please try again.", "error");
+    }
+  } catch (error) {
+    console.error("Form submission error:", error);
+    showStatus("Network error. Please check your connection.", "error");
+  } finally {
+    sendBtn.disabled = false;
+    sendBtn.textContent = "Send Message";
+  }
+}
+
+function showStatus(text, type) {
+  const formStatus = document.getElementById("form-status");
+  formStatus.textContent = text;
+  formStatus.className = `form-status ${type}`;
+}
+contactForm.addEventListener("click", sendEmail);
 
 //Add event-listener to search button
 searchBtn.addEventListener("click", getMealByName);
