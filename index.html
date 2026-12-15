@@ -35,8 +35,8 @@
       <nav aria-label="Primary Navigation" class="site-nav">
         <ul class="nav-list">
           <li><a href="/">Home</a></li>
-          <li><a href="recipe">Recipe</a></li>
-          <li><a href="contact">Contact</a></li>
+          <li><a href="#recipe">Recipe</a></li>
+          <li><a href="#contact">Contact</a></li>
           <li><a href="#about">About</a></li>
         </ul>
       </nav>
@@ -47,7 +47,6 @@
     <main id="meal-view">
       <section class="hero-meal" id="hero-meal">
         <article class="meal-card" data-meal-id="12345">
-          <h3 class="hero-meal-tag">RECIPE OF THE DAY</h3>
           <a href="#meal-details">
             <img
               id="daily-meal-img"
@@ -56,6 +55,7 @@
               class="hero-meal-img"
             />
             <div class="hero-meal-info">
+              <h3 class="hero-meal-tag">RECIPE OF THE DAY</h3>
               <p id="daily-meal-title" class="hero-meal-title"></p>
               <p id="daily-meal-area" class="hero-meal-meta"></p>
               <p id="daily-meal-category" class="hero-meal-meta"></p>
@@ -115,7 +115,33 @@
         <img src="/images/meal.jpg" alt="" />
       </div>
     </section>
-
+    <section class="contact-section" id="contact" hidden>
+      <h2>Contact Us</h2>
+      <form class="contact-form">
+        <input
+          type="text"
+          name="name"
+          id="name"
+          placeholder="Your name..."
+          required
+        />
+        <input
+          type="email"
+          name="email"
+          id="email"
+          placeholder="Your email..."
+          required
+        />
+        <textarea
+          name="message"
+          id="message"
+          placeholder="Your message..."
+          required
+        ></textarea>
+        <button type="submit" id="send-btn" class="btn">Send</button>
+        <p id="form-status" class="form-status" aria-live="polite"></p>
+      </form>
+    </section>
     <footer class="site-footer">
       <div class="site-footer__inner">
         <div class="site-footer__brand">
