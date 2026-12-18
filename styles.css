@@ -262,40 +262,43 @@ main {
     padding: 2rem;
   }
   /* Carousel */
-
-  .meal-grid {
+  & .meal-grid {
     margin: 2rem auto;
     display: flex;
     gap: 2rem;
     /* 1. Enables horizontal scrolling inside the container */
     overflow-x: auto;
     scroll-behavior: smooth;
+  }
+}
 
-    /* Style each meal card */
-    & .meal-card {
-      flex: 0 0 37rem;
-      padding: 1rem;
-      overflow: hidden;
-      background-color: #ffffff;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-      cursor: pointer;
-      border-radius: 12px;
-      transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease;
-      &:hover {
-        transform: translateY(-5px);
-        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.14);
-      }
+/* Style each meal card */
+.meal-card {
+  flex: 0 0 37rem;
+  padding: 1rem;
+  overflow: hidden;
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  border-radius: 12px;
+  & button {
+    margin-top: 1rem;
+    padding: 1rem;
+  }
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.14);
+  }
 
-      /* Style image within meal card */
-      & img {
-        width: 100%;
-        aspect-ratio: 4 / 3;
-        object-fit: cover;
-        transition: transform 0.3s ease;
-      }
-    }
+  /* Style image within meal card */
+  & img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 0.3s ease;
   }
 }
 
@@ -345,6 +348,24 @@ main {
 
   & ul li {
     list-style: none;
+  }
+}
+
+/* =========================================
+   7. Favorite Meals section
+   ========================================= */
+.favorites-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 2rem auto 0;
+  & .meal-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  & h2 {
+    margin-bottom: 1rem;
+    color: var(--color-dark);
+    text-align: center;
   }
 }
 /* =========================================
