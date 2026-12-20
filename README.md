@@ -1,55 +1,52 @@
 Tasty Table 🍽️
 
-A responsive recipe discovery web application powered by TheMealDB API. Users can browse featured meals, explore dishes by category (such as Seafood, Chicken, and Beef), view detailed recipe instructions, and submit inquiries through a built-in contact form.
-
-✨ Features
-
-• Featured Random Meal: Displays a dynamically fetched meal card with its image, category, and region of origin.
-• Category Browsing: Filter and explore curated recipe subsections across popular meal categories.
-• Recipe Details View: Click any meal card to view full ingredients, measurements, and step-by-step cooking instructions.
-• Single-Page Navigation: Smoothly toggle between Recipes, About, and Contact sections without full page reloads, complete with dynamic page titles.
-• Interactive Contact Form: Includes client-side validation, status feedback messages, and email forwarding integration.
-
-🛠️ Built With
-
-• HTML5 – Semantic structure and accessible form markup
-• CSS3 – Responsive CSS Grid and Flexbox layouts
-• JavaScript (ES6+) – Asynchronous fetch() API calls, DOM manipulation, and event delegation
-• TheMealDB API – External REST API for meal data and recipes
-
-🚀 Getting Started
-
-To run this project locally on your computer:
-
-1. Clone the repositorybash
-   git clone https://github.com/your-username/my-meal.git
-   Use code with caution.
-2. Navigate into the project folderbash
-   cd my-meal
-   Use code with caution.
-3. Open the app
-   Open index.html directly in your web browser, or launch it using the Live Server extension in VS Code.
-
-📁 Project Structure
-
-Hide Code
-Download diagram SVG
-ASCII
-Tasty-Table/
-my-meal/
-├── images/ # Local assets (logo, icons, fallback images, README screenshot)
-├── index.html # Main HTML structure (Recipes, About, Contact)
-├── styles.css # Styling, responsive grids, and view visibility rules
-├── script.js # API fetching, DOM rendering, navigation, and form handling
-└── README.md # Project documentation
-
-Use code with caution.
+A responsive, single-page recipe finder web application built with vanilla HTML, CSS, and JavaScript and powered by TheMealDB API. Users can discover a daily featured dish, browse recipes across 13 meal categories, search by meal name, save favorite recipes to localStorage, and send messages through an integrated contact form.
 
 🔗 Live Demo
 
-Add your GitHub Pages or Netlify link here once deployed:
 View Live Site
+
+✨ Features
+
+• Recipe of the Day: Fetches and displays a featured random meal on the home view with its origin and category.
+• Category Exploration & Dropdown Filter: Browse curated rows on the home page (Seafood, Beef, Chicken) or filter across 13 categories (Beef, Chicken, Goat, Lamb, Seafood, Pork, Pasta, Vegan, Vegetarian, Side, Starter, Dessert, and Breakfast) from the header or footer navigation.
+• Instant Recipe Search: Search for dishes by name with input validation and user-friendly error banners when no matches are found.
+• Full Recipe Details View: Click any meal card to view its full ingredient list with measurements and step-by-step preparation instructions.
+• Saved Favorites (localStorage): Bookmark and unbookmark recipes with persistent state across browser refreshes and a dedicated Favorites view.
+• URL Hash Routing (window.location.hash): Supports browser Back/Forward navigation and direct links for #home, #favorites, #about, #contact, #search, category hashes, and #meal-details/<id>.
+• Interactive Contact Form: Includes client-side validation, live status alerts, and email delivery via Formspree.
+
+🛠️ Built With
+
+• HTML5 – Semantic layout and accessible form controls
+• CSS3 – Responsive CSS Grid and Flexbox layouts with custom view toggling
+• JavaScript (ES6+) – Asynchronous fetch() API calls, Promise.all(), localStorage, event delegation, and hash-based routing
+• Font Awesome 7 – Search and UI icons
+• TheMealDB API – External REST API for recipes, categories, and meal lookups
+• Formspree – Serverless form endpoint for contact submissions
+
+📁 Project Structure
+
+Show Code
+Download diagram SVG
+
+🚀 Getting Started
+
+To run Tasty Table locally:
+
+1. Clone the repositorybash
+   git clone https://github.com
+   Use code with caution.
+2. Open the project folderbash
+   cd tasty-table
+   Use code with caution.
+3. Launch in your browser
+   Open index.html directly in your browser, or run it with the Live Server extension in VS Code.
+
+👤 Author
+
+Alhaj Musa
 
 🙏 Acknowledgments
 
-• Recipe data and meal images provided by TheMealDB.
+• Recipe data and meal photography provided by TheMealDB.
