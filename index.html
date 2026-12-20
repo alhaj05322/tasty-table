@@ -12,6 +12,7 @@
   </head>
 
   <body>
+    <!-- Header Section -->
     <header class="site-header">
       <div class="logo-searchbar">
         <a href="/" class="logo-link">
@@ -32,19 +33,43 @@
           <button type="submit" class="btn" id="search-btn">Search</button>
         </form>
       </div>
+      <!-- Primary Navigation -->
       <nav aria-label="Primary Navigation" class="site-nav">
         <ul class="nav-list">
           <li><a href="/">Home</a></li>
-          <li><a href="#recipe">Recipe</a></li>
+          <li class="dropdown">
+            <a href="#categories">Categories</a>
+            <ul class="dropdown-menu">
+              <li><a href="#Beef" data-category="Beef">Beef</a></li>
+              <li><a href="#Chicken" data-category="Chicken">Chicken</a></li>
+              <li><a href="#Gaot" data-category="Goat">Goat</a></li>
+              <li><a href="#Lamb" data-category="Lamb">Lamb</a></li>
+              <li><a href="#Seafood" data-category="Seafood">Seafood</a></li>
+              <li><a href="#Pork" data-category="Pork">Pork</a></li>
+              <li><a href="#Pasta" data-category="Pasta">Pasta</a></li>
+              <li><a href="#Vegan" data-category="Vegan">Vegan</a></li>
+              <li>
+                <a href="#Vegetarian" data-category="Vegetarian">Vegetarian</a>
+              </li>
+              <li><a href="#Side" data-category="Side">Side</a></li>
+              <li><a href="#Starter" data-category="Starter">Starter</a></li>
+              <li><a href="#Dessert" data-category="Dessert">Dessert</a></li>
+              <li>
+                <a href="#Breakfast" data-category="Breakfast">Breakfast</a>
+              </li>
+            </ul>
+          </li>
           <li><a href="#favorites">Favorites</a></li>
           <li><a href="#contact">Contact</a></li>
           <li><a href="#about">About</a></li>
         </ul>
       </nav>
     </header>
+    <!-- Error Banner -->
     <div class="error-banner" id="error-banner" hidden>
       <p class="error-message"></p>
     </div>
+    <!-- Home / Main View -->
     <main id="meal-view">
       <section class="hero-meal" id="hero-meal">
         <article class="meal-card" data-meal-id="12345">
@@ -74,11 +99,12 @@
         <div id="categories-container"></div>
       </section>
     </main>
+    <!-- Recipe Details View -->
     <section class="recipe-details-section" id="recipe-details-section" hidden>
-      <button id="back-btn" class="btn back-btn">← Back to Meals</button>
+      <button id="back-btn" class="btn back-btn">← Back</button>
       <div class="meal-details-content"></div>
     </section>
-
+    <!-- Search Results View -->
     <section
       class="search-result-sections"
       aria-labelledby="categories-main-heading"
@@ -94,6 +120,11 @@
       <div id="favorites-grid" class="meal-grid"></div>
     </section>
 
+    <!-- Categories View -->
+    <section id="categories" class="categories-section" hidden>
+      <div id="categories-grid" class="meal-grid-1"></div>
+    </section>
+    <!-- About View -->
     <section id="about" class="about-section" hidden>
       <div class="about-section_container">
         <div class="about-section__inner">
@@ -122,6 +153,7 @@
         <img src="/images/meal.jpg" alt="" />
       </div>
     </section>
+    <!-- Contact View -->
     <section class="contact-section" id="contact" hidden>
       <h2>Contact Us</h2>
       <form class="contact-form">
@@ -149,6 +181,7 @@
         <p id="form-status" class="form-status" aria-live="polite"></p>
       </form>
     </section>
+    <!--Footer Section-->
     <footer class="site-footer">
       <div class="site-footer__inner">
         <div class="site-footer__brand">
@@ -167,7 +200,30 @@
         <nav aria-label="Footer Navigation" class="site-nav">
           <ul class="nav-list">
             <li><a href="/">Home</a></li>
-            <li><a href="#recipe">Recipe</a></li>
+            <li class="dropdown">
+              <a href="#categories">Categories</a>
+              <ul class="dropdown-menu">
+                <li><a href="#Beef" data-category="Beef">Beef</a></li>
+                <li><a href="#Chicken" data-category="Chicken">Chicken</a></li>
+                <li><a href="#Gaot" data-category="Goat">Goat</a></li>
+                <li><a href="#Lamb" data-category="Lamb">Lamb</a></li>
+                <li><a href="#Seafood" data-category="Seafood">Seafood</a></li>
+                <li><a href="#Pork" data-category="Pork">Pork</a></li>
+                <li><a href="#Pasta" data-category="Pasta">Pasta</a></li>
+                <li><a href="#Vegan" data-category="Vegan">Vegan</a></li>
+                <li>
+                  <a href="#Vegetarian" data-category="Vegetarian"
+                    >Vegetarian</a
+                  >
+                </li>
+                <li><a href="#Side" data-category="Side">Side</a></li>
+                <li><a href="#Starter" data-category="Starter">Starter</a></li>
+                <li><a href="#Dessert" data-category="Dessert">Dessert</a></li>
+                <li>
+                  <a href="#Breakfast" data-category="Breakfast">Breakfast</a>
+                </li>
+              </ul>
+            </li>
             <li><a href="#favorites">Favorites</a></li>
             <li><a href="#contact">Contact</a></li>
             <li><a href="#about">About</a></li>
