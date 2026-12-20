@@ -1,7 +1,3 @@
-const mealView = document.querySelector("#meal-view");
-const errorMessage = document.querySelector(".error-message");
-const errorBanner = document.getElementById("error-banner");
-
 /**
  * Hero meal section:
  * Fetch and display hero meal
@@ -52,7 +48,11 @@ function displayHeroMeal(meal) {
   dailyMealImage.alt = mealName;
   dailyMealTitle.textContent = mealName;
   heroMealCard.dataset.mealId = `${mealId}`;
-  dailyMealArea.innerHTML = `<strong>Oregon:</strong> ${mealCountry}`;
+  // Update the hero-meal link href to matches #meal-details/ID
+  const heroLink = heroMealCard.querySelector("a");
+  if (heroLink) heroLink.href = `#meal-details/${mealId}`;
+
+  dailyMealArea.innerHTML = `<strong>Origin:</strong> ${mealCountry}`;
   dailyMealCategory.innerHTML = `<strong>Category:</strong> ${mealCategory}`;
 }
 
@@ -67,7 +67,7 @@ const categories = ["Seafood", "Beef", "Chicken"];
 const mealsPerCategory = 10;
 
 // Fetch meals by categories from TheMealDB API
-async function loadCategoryCards() {
+async function loadCategoryCards(categories, container, mealsPerCategory) {
   try {
     for (const category of categories) {
       //Fetch meals for current category
@@ -80,7 +80,7 @@ async function loadCategoryCards() {
       const data = await response.json();
       //Take the first few meals
       const meals = data.meals.slice(0, mealsPerCategory);
-      displayCategoryCards(meals, category);
+      displayCategoryCards(meals, category, container);
     }
   } catch (error) {
     console.error("Failed to load category meals:", error);
@@ -89,7 +89,7 @@ async function loadCategoryCards() {
 }
 
 // Display meals by categories
-function displayCategoryCards(meals, category) {
+function displayCategoryCards(meals, category, container) {
   const mealCardHTML = createMealCard(meals);
 
   // Build and inject subsection wrapper into the page
@@ -101,8 +101,10 @@ function displayCategoryCards(meals, category) {
       <div class="meal-grid">${mealCardHTML}</div>
     </div>
   `;
-  categoriesContainer.insertAdjacentHTML("beforeend", categorySectionHTML);
+  container.insertAdjacentHTML("beforeend", categorySectionHTML);
 }
+
+loadCategoryCards(categories, categoriesContainer, mealsPerCategory);
 
 /**
  * Meal's details section:
@@ -122,11 +124,13 @@ async function fetchRecipeDetails(mealId) {
       throw new Error(`HTTP error status: ${response.status}`);
     }
     const data = await response.json();
+    // Guard against null or "Invalid ID"
+    if (!Array.isArray(data.meals) || !data.meals[0]) {
+      detailsContent.innerHTML = "<p>Recipe not found.</p>";
+      return;
+    }
     const meal = data.meals[0];
     renderRecipeDetails(meal);
-    // Swap view and scroll to top
-    swapView("detail");
-    window.scrollTo({ top: 0, behavior: "smooth" });
   } catch (error) {
     console.log("Error loading meal details: ", error);
   }
@@ -205,8 +209,8 @@ async function getMealByName(event) {
     displayCards(meals, searchResultContainer);
     searchInput.value = "";
     errorBanner.hidden = true;
-    // Show search-result section & hide other sections
-    swapView("search");
+    // Switch to search results view via hash
+    window.location.hash = "#search";
   } catch (error) {
     displayErrorMessage(
       "Oops! No recipes matched your search. Try something else!",
@@ -219,38 +223,11 @@ async function getMealByName(event) {
  * Nav-bar section:
  * add functionality to site main navigation bar (About, Contact, Recipes, Favorites)
  */
-
-//Add event-listener to -about- section
-const aboutLink = document.querySelector('.site-nav a[href="#about"]');
+const mealView = document.querySelector("#meal-view");
 const aboutSection = document.querySelector(".about-section");
-
-//Add event-listener to -contact- section
 const contactSection = document.querySelector(".contact-section");
 const contactForm = document.querySelector(".contact-form");
-const contactLink = document.querySelector('.site-nav a[href="#contact"]');
-const favoritesLink = document.querySelector('.site-nav a[href="#favorites"]');
-favoritesLink.addEventListener("click", renderFavoriteMeals);
-
-document.addEventListener("click", (event) => {
-  // Check if the user clicked an About or Contact link anywhere on the page
-  const link = event.target.closest(
-    'a[href="#about"], a[href="#contact"], a[href="#favorites"]',
-  );
-  if (!link) return; // Ignore clicks on anything else
-
-  event.preventDefault();
-
-  // Show the matching section
-  if (link.getAttribute("href") === "#favorites") {
-    swapView("favorites");
-  } else if (link.getAttribute("href") === "#contact") {
-    swapView("contact");
-  } else if (link.getAttribute("href") === "#about") {
-    swapView("about");
-  }
-
-  window.scrollTo({ top: 0, behavior: "smooth" });
-});
+const categoriesSection = document.querySelector(".categories-section");
 
 /**
  * Contact
@@ -375,56 +352,98 @@ async function renderFavoriteMeals() {
 /**
  * Helper functions section
  */
+const dropdownMenu = document.querySelector(".dropdown-menu");
+const categoryGrid = document.getElementById("categories-grid");
 
-// Helper function to hide all sections before showing the selected one
-function hideAllSections() {
-  mealView.hidden = true;
-  detailsSection.hidden = true;
-  aboutSection.hidden = true;
-  searchResultSection.hidden = true;
-  contactSection.hidden = true;
-  favoritesSection.hidden = true;
+// 2. Helper to hide every view before showing the active one
+function hideAllViews() {
+  [
+    mealView,
+    detailsSection,
+    searchResultSection,
+    favoritesSection,
+    categoriesSection,
+    aboutSection,
+    contactSection,
+  ].forEach((section) => {
+    if (section) section.hidden = true;
+  });
 }
-// Helper function to swap views
-function swapView(viewName) {
-  switch (viewName) {
-    case "home":
-      hideAllSections();
-      mealView.hidden = false;
-      document.title = "Tasty Table";
+
+// 3. Central Hash Router
+async function handleRoute() {
+  const hash = window.location.hash;
+  hideAllViews();
+
+  // Route A: Specific recipe details (e.g., #recipe/52772)
+  if (hash.startsWith("#meal-details/")) {
+    const mealId = hash.split("/")[1];
+    if (detailsSection) detailsSection.hidden = false;
+    document.title = "Tasty Table - Recipe Details";
+    await fetchRecipeDetails(mealId); // Replace with your detail-fetch function name
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+
+  // Route B: Category dropdown links (e.g., #Beef, #Chicken, #Seafood)
+  const categoryLink = hash
+    ? document.querySelector(`.dropdown-menu a[href="${hash}"]`)
+    : null;
+
+  if (categoryLink) {
+    const categoryName = categoryLink.dataset.category; // Uses data-category="Goat" even if href="#Gaot"
+    if (categoriesSection) categoriesSection.hidden = false;
+    document.title = `Tasty Table - ${categoryName}`;
+    categoryGrid.innerHTML = "";
+    await loadCategoryCards([categoryName], categoryGrid); // Replace with your single-category fetch/render function
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+
+  // Route C: Main static views
+  switch (hash.toLowerCase()) {
+    case "#favorites":
+      if (favoritesSection) favoritesSection.hidden = false;
+      document.title = "Tasty Table - Favorites";
+      errorBanner.hidden = true;
+      await renderFavoriteMeals();
       break;
-    case "detail":
-      hideAllSections();
-      detailsSection.hidden = false;
-      //keep search result window open when showing meal-details
-      searchResultSection.hidden = false;
-      document.title = "Meal Details";
+
+    case "#about":
+      if (aboutSection) aboutSection.hidden = false;
+      document.title = "Tasty Table - About";
+      errorBanner.hidden = true;
       break;
-    case "contact":
-      hideAllSections();
-      contactSection.hidden = false;
-      document.title = "Contact Us";
+
+    case "#contact":
+      if (contactSection) contactSection.hidden = false;
+      document.title = "Tasty Table - Contact";
+      errorBanner.hidden = true;
       break;
-    case "about":
-      hideAllSections();
-      aboutSection.hidden = false;
-      document.title = "About Tasty Table";
+
+    case "#search":
+      if (searchResultSection) searchResultSection.hidden = false;
+      document.title = "Tasty Table - Search Results";
+      errorBanner.hidden = true;
       break;
-    case "search":
-      hideAllSections();
-      searchResultSection.hidden = false;
-      document.title = "Search Recipes";
-      break;
-    case "favorites":
-      hideAllSections();
-      favoritesSection.hidden = false;
-      document.title = "Favorite Meals";
-      break;
+
+    case "":
+    case "#":
+    case "#home":
     default:
+      if (mealView) mealView.hidden = false;
+      document.title = "Tasty Table - Home";
       break;
   }
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+// Listen for URL hash changes (nav clicks + browser Back/Forward buttons)
+window.addEventListener("hashchange", handleRoute);
+document.addEventListener("DOMContentLoaded", handleRoute);
+const errorMessage = document.querySelector(".error-message");
+const errorBanner = document.getElementById("error-banner");
 //Helper function to display error message to user
 function displayErrorMessage(msg) {
   errorMessage.textContent = msg;
@@ -475,30 +494,38 @@ function createMealCard(meals) {
 function displayCards(meals, container) {
   const mealCardsHTML = createMealCard(meals);
   container.innerHTML = mealCardsHTML;
-  errorBanner.hidden = true;
 }
 
-//Helper function to add event-listener to a meal card
+// Handle clicks on any meal card (including Hero-meal card and Main-Categories, Favorites, Search-Result, and Categories cards)
 function mealCardEventListener(event) {
   // Stop here if the user clicked the Save/Favorite button
   if (event.target.closest(".fav-btn")) return;
   const card = event.target.closest(".meal-card");
   if (!card) return;
+  event.preventDefault();
   const mealId = card.dataset.mealId;
-  fetchRecipeDetails(mealId);
+  // Changing the hash triggers handleRoute() automatically
+  window.location.hash = `#meal-details/${mealId}`;
 }
 
-// Return to the main meals grid
+// Back button uses browser history so it returns to Home, Favorites, or Category
 backBtn.addEventListener("click", () => {
-  swapView("home");
-  //Hide error banner
   errorBanner.hidden = true;
+  if (window.history.length > 1) {
+    window.history.back();
+  } else {
+    window.location.hash = "#home";
+  }
 });
 
-contactForm.addEventListener("click", sendEmail);
-//Add event-listener to search button
+// Prevent top-level "Categories" dropdown toggle from resetting the view
+document.querySelectorAll('a[href="#categories"]').forEach((link) => {
+  link.addEventListener("click", (event) => event.preventDefault());
+});
+
+// Listen for form "submit"
+contactForm.addEventListener("submit", sendEmail);
 searchBtn.addEventListener("click", getMealByName);
-// Add event-listener categories section meal cards
 document.addEventListener("click", mealCardEventListener);
+
 getHeroMeal();
-loadCategoryCards();
