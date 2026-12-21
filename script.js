@@ -29,7 +29,7 @@ async function getHeroMeal() {
   }
 }
 
-// Render hero meal
+// Display hero meal
 function displayHeroMeal(meal) {
   const {
     meals: [
@@ -57,12 +57,13 @@ function displayHeroMeal(meal) {
 }
 
 /**
- * Category section:
- * Fetch and display categories
+ * Main Categories section:
+ * Fetch and display main categories
  */
 
-// Get explore by category section elements by ID
-const categoriesContainer = document.getElementById("categories-container");
+const mainCategoriesContainer = document.getElementById(
+  "main-categories-container",
+);
 const categories = ["Seafood", "Beef", "Chicken"];
 const mealsPerCategory = 10;
 
@@ -84,7 +85,8 @@ async function loadCategoryCards(categories, container, mealsPerCategory) {
     }
   } catch (error) {
     console.error("Failed to load category meals:", error);
-    categoriesContainer.innerHTML = "<p>Unable to load meals right now.</p>";
+    mainCategoriesContainer.innerHTML =
+      "<p>Unable to load meals right now.</p>";
   }
 }
 
@@ -104,7 +106,7 @@ function displayCategoryCards(meals, category, container) {
   container.insertAdjacentHTML("beforeend", categorySectionHTML);
 }
 
-loadCategoryCards(categories, categoriesContainer, mealsPerCategory);
+loadCategoryCards(categories, mainCategoriesContainer, mealsPerCategory);
 
 /**
  * Meal's details section:
@@ -281,7 +283,7 @@ async function sendEmail(event) {
 }
 
 /**
- * Favorites
+ * Favorite Meals (Favorites)
  * save and retrieve favorites meal
  */
 
@@ -355,7 +357,7 @@ async function renderFavoriteMeals() {
 const dropdownMenu = document.querySelector(".dropdown-menu");
 const categoryGrid = document.getElementById("categories-grid");
 
-// 2. Helper to hide every view before showing the active one
+// 1. Helper function to hide every view before showing the active one
 function hideAllViews() {
   [
     mealView,
@@ -370,7 +372,7 @@ function hideAllViews() {
   });
 }
 
-// 3. Central Hash Router
+// 2. Central Hash Router
 async function handleRoute() {
   const hash = window.location.hash;
   hideAllViews();
@@ -444,20 +446,20 @@ window.addEventListener("hashchange", handleRoute);
 document.addEventListener("DOMContentLoaded", handleRoute);
 const errorMessage = document.querySelector(".error-message");
 const errorBanner = document.getElementById("error-banner");
-//Helper function to display error message to user
+// 3. Helper function to display error message to user
 function displayErrorMessage(msg) {
   errorMessage.textContent = msg;
   searchInput.value = "";
   errorBanner.hidden = false;
 }
-//Helper function to show status when user send email (contact us)
+// 4. Helper function to show status when user send email (contact us)
 function showStatus(text, type) {
   const formStatus = document.getElementById("form-status");
   formStatus.textContent = text;
   formStatus.className = `form-status ${type}`;
 }
 
-//Helper function to create a meal card
+// 5. Helper function to create a meal card
 function createMealCard(meals) {
   const favorites = getFavoriteMeals().map(String);
 
@@ -490,7 +492,7 @@ function createMealCard(meals) {
   return mealCardHTML;
 }
 
-// Helper function to render meal cards on a container
+// 6. Helper function to render meal cards on a container
 function displayCards(meals, container) {
   const mealCardsHTML = createMealCard(meals);
   container.innerHTML = mealCardsHTML;

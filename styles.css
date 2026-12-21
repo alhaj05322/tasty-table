@@ -220,7 +220,7 @@ main {
   margin: 0 auto;
   width: 100%;
   max-width: 1200px;
-
+  padding: 1.5rem;
   /* Featured meal section */
   .hero-meal {
     display: grid;
@@ -277,14 +277,14 @@ main {
   }
 
   /* =========================================
-   5. Category Section
+   5. Main Categories Section
    ========================================= */
 
-  .category-sections {
+  .main-categories-sections {
     margin-top: 5rem;
   }
 
-  .categories-container {
+  .main-categories-container {
     display: flex;
     flex-direction: column;
     gap: 5rem;
@@ -299,6 +299,7 @@ main {
   }
   /* Carousel */
   & .meal-grid {
+    width: 100%;
     margin: 2rem auto;
     display: flex;
     gap: 2rem;
@@ -308,9 +309,9 @@ main {
   }
 }
 
-/* Style each meal card */
+/* Global: Style each meal card */
 .meal-card {
-  flex: 0 0 37rem;
+  flex: 0 0 27rem;
   padding: 1rem;
   overflow: hidden;
   background-color: #ffffff;
@@ -343,7 +344,7 @@ main {
    ========================================= */
 .recipe-details-section {
   max-width: 1200px;
-  width: 100%;
+  width: 90%;
   margin: 3rem auto 0;
 
   & .meal-details-content {
@@ -397,7 +398,7 @@ main {
 }
 .meal-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 }
 & h2 {
   margin-bottom: 1rem;
@@ -405,16 +406,20 @@ main {
   text-align: center;
 }
 /* =========================================
-   7. Categories Meals section
+   8. Categories Meals section
    ========================================= */
 .categories-section {
   width: 100%;
   max-width: 1200px;
   margin: 2rem auto 0;
+  & h3 {
+    margin-bottom: 1rem;
+    text-align: center;
+  }
 }
 
 /* =========================================
-   7. Search result section
+   9. Search result section
    ========================================= */
 .search-result-sections {
   width: 100%;
@@ -427,7 +432,7 @@ main {
     gap: 2rem;
   }
   & .search-result-tag {
-    color: var(--color-muted);
+    color: var(--color-dark);
     margin-bottom: 2rem;
     strong {
       color: var(--color-dark);
@@ -441,7 +446,7 @@ main {
   }
 }
 /* =========================================
-   8. Contact Section
+   10. Contact Section
    ========================================= */
 .contact-section {
   width: 500px;
@@ -485,7 +490,54 @@ main {
 }
 
 /* =========================================
-   8. Footer & Navigation
+   11. About Section
+   ========================================= */
+.about-section {
+  width: 100%;
+  max-width: 1200px;
+  min-height: 75vh;
+  margin: 4rem auto 0;
+  padding: 2rem;
+  color: var(--color-dark);
+  font-size: var(--text-lg);
+  font-weight: var(--font-medium);
+  font-family: "Times New Roman", Times, serif;
+
+  & .about-section_container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    align-items: center;
+    gap: 3rem;
+  }
+
+  .about-section__inner {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  & ul {
+    list-style: none;
+  }
+  & .about-section__title {
+    margin-bottom: 1.2rem;
+    line-height: 1.2;
+  }
+  & .about-section__text {
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+  & img {
+    width: 100%;
+    height: auto;
+    max-height: 50rem;
+    object-fit: cover;
+    border-radius: 1.2rem;
+    display: block;
+  }
+}
+
+/* =========================================
+   12. Footer & Navigation
    ========================================= */
 .site-footer {
   margin-top: 6rem;
@@ -528,67 +580,5 @@ main {
   & .site-footer__copy {
     font-size: 1.4rem;
     color: #666;
-  }
-}
-/* =========================================
-   9. About Section
-   ========================================= */
-.about-section {
-  width: 100%;
-  max-width: 1200px;
-  min-height: 75vh;
-  margin: 4rem auto 0;
-  padding: 2rem;
-  color: var(--color-dark);
-  font-size: var(--text-lg);
-  font-weight: var(--font-medium);
-  font-family: "Times New Roman", Times, serif;
-
-  & .about-section_container {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    align-items: center;
-    gap: 3rem;
-  }
-
-  .about-section__inner {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-  }
-  & .about-section__title {
-    margin-bottom: 1.2rem;
-    line-height: 1.2;
-  }
-  & .about-section__text {
-    margin-bottom: 2rem;
-    line-height: 1.6;
-  }
-  & img {
-    width: 100%;
-    height: auto;
-    max-height: 50rem;
-    object-fit: cover;
-    border-radius: 1.2rem;
-    display: block;
-  }
-}
-
-/* =========================================
-   8. Responsive Adjustments
-   ========================================= */
-@media (max-width: 600px) {
-  .site-header {
-    & .logo-search.bar-section {
-      flex-direction: column;
-    }
-
-    & .input-container {
-      flex-direction: column;
-
-      & button {
-        width: 100%;
-      }
-    }
   }
 }
