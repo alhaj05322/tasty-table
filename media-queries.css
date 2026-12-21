@@ -30,8 +30,8 @@
     gap: 2rem;
   }
 }
-
-@media (max-width: 600px) {
+/* 600px / 16px = 37.5rem */
+@media (max-width: 37.5rem) {
   html {
     /* 1rem = 7px */
     font-size: 43.75%;
@@ -48,5 +48,12 @@
         width: 100%;
       }
     }
+  }
+}
+
+@media (max-width: 25rem) {
+  html {
+    /* 1rem = 6px */
+    font-size: 37.5%;
   }
 }

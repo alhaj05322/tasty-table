@@ -147,6 +147,7 @@ body {
 
 nav .nav-list {
   display: flex;
+  flex-wrap: wrap;
   gap: 5rem;
   margin-top: 2rem;
   list-style: none;
