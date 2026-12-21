@@ -1,52 +1,44 @@
-Tasty Table 🍽️
+Tasty Table — Recipe Finder 🍽️
 
-A responsive, single-page recipe finder web application built with vanilla HTML, CSS, and JavaScript and powered by TheMealDB API. Users can discover a daily featured dish, browse recipes across 13 meal categories, search by meal name, save favorite recipes to localStorage, and send messages through an integrated contact form.
+A responsive single-page recipe discovery web application built with semantic HTML5, modular CSS3, and Vanilla JavaScript. Users can browse meals by category, search recipes by name, view step-by-step instructions and ingredient lists, save favorites across sessions, and submit inquiries through a contact form.
+🔗 Live Demo: View Live Website
 
-🔗 Live Demo
+Screenshots
 
-View Live Site
+Desktop View Mobile View
 
-✨ Features
+Features
 
-• Recipe of the Day: Fetches and displays a featured random meal on the home view with its origin and category.
-• Category Exploration & Dropdown Filter: Browse curated rows on the home page (Seafood, Beef, Chicken) or filter across 13 categories (Beef, Chicken, Goat, Lamb, Seafood, Pork, Pasta, Vegan, Vegetarian, Side, Starter, Dessert, and Breakfast) from the header or footer navigation.
-• Instant Recipe Search: Search for dishes by name with input validation and user-friendly error banners when no matches are found.
-• Full Recipe Details View: Click any meal card to view its full ingredient list with measurements and step-by-step preparation instructions.
-• Saved Favorites (localStorage): Bookmark and unbookmark recipes with persistent state across browser refreshes and a dedicated Favorites view.
-• URL Hash Routing (window.location.hash): Supports browser Back/Forward navigation and direct links for #home, #favorites, #about, #contact, #search, category hashes, and #meal-details/<id>.
-• Interactive Contact Form: Includes client-side validation, live status alerts, and email delivery via Formspree.
+• Recipe of the Day: Highlights a featured meal on the home view with direct access to full preparation details.
+• Category Exploration & Search: Fetches live meals from TheMealDB API across 13 categories (Beef, Chicken, Dessert, Pasta, Seafood, Vegan, and more) and supports real-time keyword search with empty-input validation.
+• Dedicated Recipe Details View: Displays full ingredient measurements, cooking instructions, origin/category tags, and meal imagery without page reloads.
+• Persistent Saved Favorites: Allows users to bookmark recipes (♡ Save / ♥ Saved) stored in browser localStorage, preserving saved meals across refreshes.
+• Client-Side Hash Routing: Uses window.location.hash (#meal-view, #recipe-details-section, #favorites, #categories, #about, #contact) so browser Back and Forward navigation works naturally.
+• Responsive Design: Adapts fluidly across desktop, tablet, and mobile viewports using CSS Grid (auto-fit/minmax), Flexbox, and modular media queries (responsive.css).
 
-🛠️ Built With
+Tech Stack
 
-• HTML5 – Semantic layout and accessible form controls
-• CSS3 – Responsive CSS Grid and Flexbox layouts with custom view toggling
-• JavaScript (ES6+) – Asynchronous fetch() API calls, Promise.all(), localStorage, event delegation, and hash-based routing
-• Font Awesome 7 – Search and UI icons
-• TheMealDB API – External REST API for recipes, categories, and meal lookups
-• Formspree – Serverless form endpoint for contact submissions
+• Frontend: HTML5, CSS3 (Custom Properties, Grid, Flexbox), Vanilla JavaScript (ES6+)
+• API & Services: TheMealDB REST API, Formspree (Contact Form)
+• Icons & Fonts: Font Awesome, Google Fonts
+• Storage & Deployment: Browser localStorage, GitHub Pages
 
-📁 Project Structure
+Project Structure
 
 Show Code
 Download diagram SVG
 
-🚀 Getting Started
+Getting Started
 
-To run Tasty Table locally:
-
-1. Clone the repositorybash
+1. Clone the repository:bash
    git clone https://github.com
    Use code with caution.
-2. Open the project folderbash
-   cd tasty-table
+2. Open the project folder:bash
+   cd your-repo-name
    Use code with caution.
-3. Launch in your browser
-   Open index.html directly in your browser, or run it with the Live Server extension in VS Code.
+3. Run locally:
+   Open index.html directly in your browser or launch it using the Live Server extension in VS Code.
 
-👤 Author
+Author
 
-Alhaj Musa
-
-🙏 Acknowledgments
-
-• Recipe data and meal photography provided by TheMealDB.
+Built by Alhaj Musa (2026)
