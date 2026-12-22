@@ -1,7 +1,8 @@
 # Tasty Table — Recipe Finder 🍽️
 
 responsive single-page recipe discovery web application built with semantic HTML5, modular CSS3, and Vanilla JavaScript. Users can browse meals by category, search recipes by name, view step-by-step instructions and ingredient lists, save favorites across sessions, and submit inquiries through a contact form.
-🔗 Live Demo: View Live Website
+
+🔗 **Live Demo:** [View Live Website](https://alhaj05322.github.io/tasty-table/)
 
 ## Screenshots
 
@@ -69,6 +70,6 @@ flowchart TD
 3. Run locally:
    Open `index.html` directly in your browser or launch it using the **Live Server** extension in VS Code.
 
-Author
+## Author
 
 Built by Alhaj Musa (2026)

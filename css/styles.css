@@ -319,6 +319,7 @@ main {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   cursor: pointer;
   border-radius: 12px;
+  gap: 5rem;
   & button {
     margin-top: 1rem;
     padding: 1rem;
@@ -400,6 +401,7 @@ main {
 .meal-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
 }
 & h2 {
   margin-bottom: 1rem;
