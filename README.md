@@ -9,14 +9,14 @@ responsive single-page recipe discovery web application built with semantic HTML
 | :--------------------------------------: | :------------------------------------: |
 | ![Desktop View](screenshots/desktop.png) | ![Mobile View](screenshots/mobile.png) |
 
-### Features
+## Features
 
-• Recipe of the Day: Highlights a featured meal on the home view with direct access to full preparation details.
-• Category Exploration & Search: Fetches live meals from TheMealDB API across 13 categories (Beef, Chicken, Dessert, Pasta, Seafood, Vegan, and more) and supports real-time keyword search with empty-input validation.
-• Dedicated Recipe Details View: Displays full ingredient measurements, cooking instructions, origin/category tags, and meal imagery without page reloads.
-• Persistent Saved Favorites: Allows users to bookmark recipes (♡ Save / ♥ Saved) stored in browser localStorage, preserving saved meals across refreshes.
-• Client-Side Hash Routing: Uses window.location.hash (#meal-view, #recipe-details-section, #favorites, #categories, #about, #contact) so browser Back and Forward navigation works naturally.
-• Responsive Design: Adapts fluidly across desktop, tablet, and mobile viewports using CSS Grid (auto-fit/minmax), Flexbox, and modular media queries (responsive.css).
+- **Recipe of the Day:** Highlights a featured meal on the home view with direct access to full preparation details.
+- **Category Exploration & Search:** Fetches live meals from TheMealDB API across 13 categories (Beef, Chicken, Dessert, Pasta, Seafood, Vegan, and more) and supports real-time keyword search with empty-input validation.
+- **Dedicated Recipe Details View:** Displays full ingredient measurements, cooking instructions, origin/category tags, and meal imagery without page reloads.
+- **Persistent Saved Favorites:** Allows users to bookmark recipes (`♡ Save` / `♥ Saved`) stored in browser `localStorage`, preserving saved meals across refreshes.
+- **Client-Side Hash Routing:** Uses `window.location.hash` (`#meal-view`, `#recipe-details-section`, `#favorites`, `#categories`, `#about`, `#contact`) so browser Back and Forward navigation works naturally.
+- **Responsive Design:** Adapts fluidly across desktop, tablet, and mobile viewports using CSS Grid (`auto-fit`/`minmax`), Flexbox, and modular media queries (`media-queries.css`).
 
 ## Tech Stack
 
