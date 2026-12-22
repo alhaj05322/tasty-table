@@ -8,8 +8,18 @@ const dailyMealImage = document.getElementById("daily-meal-img");
 const dailyMealTitle = document.getElementById("daily-meal-title");
 const dailyMealArea = document.getElementById("daily-meal-area");
 const dailyMealCategory = document.getElementById("daily-meal-category");
+const DAILY_MEAL_KEY = "tastyTableDailyMeal";
 // Fetch Today's meal (hero meal) from TheMealDB API
 async function getHeroMeal() {
+  const today = new Date().toDateString();
+  const savedData = JSON.parse(localStorage.getItem(DAILY_MEAL_KEY));
+  // 1. If we already fetched a meal today, reuse it immediately
+  if (savedData && savedData.date === today && savedData.meal) {
+    displayHeroMeal(savedData.meal);
+    return;
+  }
+
+  // 2. Otherwise (first visit or a new day), fetch a fresh meal from TheMealDB
   try {
     const response = await fetch(
       "https://www.themealdb.com/api/json/v1/1/random.php",
@@ -17,7 +27,13 @@ async function getHeroMeal() {
     if (!response.ok) {
       throw new Error(`HTTP error status: ${response.status}`);
     }
-    const meal = await response.json();
+    const data = await response.json();
+    const meal = data.meals[0];
+    // Save today's date and the full meal object in localStorage
+    localStorage.setItem(
+      DAILY_MEAL_KEY,
+      JSON.stringify({ date: today, meal: meal }),
+    );
     displayHeroMeal(meal);
   } catch (error) {
     console.error(`Failed to fetch meal: ${error}`);
