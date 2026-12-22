@@ -52,16 +52,22 @@ flowchart TD
     JS -->|Submit Form| Form[Formspree Contact API]
 ```
 
-Getting Started
+## Getting Started
 
-1. Clone the repository:bash
+1. Clone the repository:
+
+   ```bash
    git clone https://github.com/alhaj05322/tasty-table.git
-   Use code with caution.
-2. Open the project folder:bash
-   cd your-repo-name
-   Use code with caution.
+   ```
+
+2. Open the project folder:
+
+   ```bash
+   cd tasty-table
+   ```
+
 3. Run locally:
-   Open index.html directly in your browser or launch it using the Live Server extension in VS Code.
+   Open `index.html` directly in your browser or launch it using the **Live Server** extension in VS Code.
 
 Author
 
