@@ -15,7 +15,7 @@ async function getHeroMeal() {
   const savedData = JSON.parse(localStorage.getItem(DAILY_MEAL_KEY));
   // 1. If we already fetched a meal today, reuse it immediately
   if (savedData && savedData.date === today && savedData.meal) {
-    displayHeroMeal(savedData.meal);
+    displayHeroMeal({ meals: [savedData.meal] });
     return;
   }
 
@@ -34,7 +34,7 @@ async function getHeroMeal() {
       DAILY_MEAL_KEY,
       JSON.stringify({ date: today, meal: meal }),
     );
-    displayHeroMeal(meal);
+    displayHeroMeal({ meals: [meal] }); // <-- Changed from savedData.meal to meal
   } catch (error) {
     console.error(`Failed to fetch meal: ${error}`);
     // Show error message to user
@@ -47,17 +47,14 @@ async function getHeroMeal() {
 
 // Display hero meal
 function displayHeroMeal(meal) {
+  const hero = meal.meals[0];
   const {
-    meals: [
-      {
-        idMeal: mealId,
-        strMeal: mealName,
-        strCategory: mealCategory,
-        strCountry: mealCountry,
-        strMealThumb: mealImage,
-      },
-    ],
-  } = meal;
+    idMeal: mealId,
+    strMeal: mealName,
+    strCategory: mealCategory,
+    strCountry: mealCountry,
+    strMealThumb: mealImage,
+  } = hero;
   // Restore image if previously hidden by an error
   dailyMealImage.style.display = "block";
   dailyMealImage.src = mealImage;
@@ -546,4 +543,6 @@ contactForm.addEventListener("submit", sendEmail);
 searchBtn.addEventListener("click", getMealByName);
 document.addEventListener("click", mealCardEventListener);
 
-getHeroMeal();
+document.addEventListener("DOMContentLoaded", () => {
+  getHeroMeal();
+});
