@@ -13,21 +13,19 @@
       flex-direction: column;
     }
   }
+  .recipe-details-section img,
+  .details-card-part1 img {
+    width: 100%;
+    max-height: 250px; /* Keeps the photo compact on phones */
+    object-fit: cover; /* Crops cleanly without stretching */
+    border-radius: 12px;
+  }
 }
 /* 768px / 16px = 48rem */
 @media (max-width: 48rem) {
   html {
     /* 1rem = 8px */
     font-size: 50%;
-  }
-
-  .details-card-part1 {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    overflow: hidden;
-    gap: 2rem;
   }
 }
 /* 600px / 16px = 37.5rem */
@@ -37,7 +35,7 @@
     font-size: 43.75%;
   }
   .site-header {
-    & .logo-search.bar-section {
+    & .logo-searchbar {
       flex-direction: column;
     }
 
@@ -49,11 +47,23 @@
       }
     }
   }
+  .contact-section {
+    width: 100%;
+    height: auto;
+  }
 }
-
-@media (max-width: 25rem) {
-  html {
-    /* 1rem = 6px */
-    font-size: 37.5%;
+/* 450px / 16px = 28.125rem */
+@media (max-width: 28.125rem) {
+  nav .nav-list {
+    gap: 2rem;
+  }
+  main .hero-meal .meal-details {
+    display: flex;
+    flex-direction: column;
+  }
+  main .meal-grid > * {
+    flex: 0 0 100%;
+    max-width: 100%;
+    scroll-snap-align: start;
   }
 }
