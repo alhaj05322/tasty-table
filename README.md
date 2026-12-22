@@ -1,13 +1,15 @@
-Tasty Table — Recipe Finder 🍽️
+# Tasty Table — Recipe Finder 🍽️
 
-A responsive single-page recipe discovery web application built with semantic HTML5, modular CSS3, and Vanilla JavaScript. Users can browse meals by category, search recipes by name, view step-by-step instructions and ingredient lists, save favorites across sessions, and submit inquiries through a contact form.
+responsive single-page recipe discovery web application built with semantic HTML5, modular CSS3, and Vanilla JavaScript. Users can browse meals by category, search recipes by name, view step-by-step instructions and ingredient lists, save favorites across sessions, and submit inquiries through a contact form.
 🔗 Live Demo: View Live Website
 
-Screenshots
+## Screenshots
 
-Desktop View Mobile View
+|               Desktop View               |              Mobile View               |
+| :--------------------------------------: | :------------------------------------: |
+| ![Desktop View](screenshots/desktop.png) | ![Mobile View](screenshots/mobile.png) |
 
-Features
+### Features
 
 • Recipe of the Day: Highlights a featured meal on the home view with direct access to full preparation details.
 • Category Exploration & Search: Fetches live meals from TheMealDB API across 13 categories (Beef, Chicken, Dessert, Pasta, Seafood, Vegan, and more) and supports real-time keyword search with empty-input validation.
@@ -16,22 +18,44 @@ Features
 • Client-Side Hash Routing: Uses window.location.hash (#meal-view, #recipe-details-section, #favorites, #categories, #about, #contact) so browser Back and Forward navigation works naturally.
 • Responsive Design: Adapts fluidly across desktop, tablet, and mobile viewports using CSS Grid (auto-fit/minmax), Flexbox, and modular media queries (responsive.css).
 
-Tech Stack
+## Tech Stack
 
-• Frontend: HTML5, CSS3 (Custom Properties, Grid, Flexbox), Vanilla JavaScript (ES6+)
-• API & Services: TheMealDB REST API, Formspree (Contact Form)
-• Icons & Fonts: Font Awesome, Google Fonts
-• Storage & Deployment: Browser localStorage, GitHub Pages
+- **Frontend:** HTML5, CSS3 (Custom Properties, Grid, Flexbox), Vanilla JavaScript (ES6+)
+- **API & Services:** [TheMealDB REST API](https://themealdb.com), [Formspree](https://formspree.io) (Contact Form)
+- **Icons & Fonts:** Font Awesome, Google Fonts
+- **Storage & Deployment:** Browser `localStorage`, GitHub Pages
 
-Project Structure
+## Project Structure
 
-Show Code
-Download diagram SVG
+```text
+tasty-table/
+├── index.html
+├── README.md
+├── css/
+│   ├── styles.css
+│   └── media-queries.css
+├── js/
+│   └── script.js
+└── screenshots/
+    ├── desktop.png
+    └── mobile.png
+```
+
+## Architecture & User Flow
+
+```mermaid
+flowchart TD
+    User([User]) --> UI[Tasty Table UI - HTML/CSS]
+    UI --> JS[Vanilla JavaScript - script.js]
+    JS -->|Fetch Recipes| API[(TheMealDB REST API)]
+    JS -->|Save / Load| Storage[(Browser localStorage)]
+    JS -->|Submit Form| Form[Formspree Contact API]
+```
 
 Getting Started
 
 1. Clone the repository:bash
-   git clone https://github.com
+   git clone https://github.com/alhaj05322/tasty-table.git
    Use code with caution.
 2. Open the project folder:bash
    cd your-repo-name
